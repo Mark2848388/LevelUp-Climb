@@ -25,7 +25,7 @@ class _RoutesScreenState extends State<RoutesScreen> {
         const SizedBox(height: 12),
         SegmentedButton<Discipline>(segments: const [ButtonSegment(value: Discipline.boulder, label: Text('Боулдер')), ButtonSegment(value: Discipline.rope, label: Text('Верёвка'))], selected: {d}, onSelectionChanged: (v) => setModal(() => d = v.first)),
         const SizedBox(height: 12),
-        Row(children: [const Text('Попытки'), const Spacer(), IconButton(onPressed: () => setModal(() => attempts = (attempts - 1).clamp(1, 99)), icon: const Icon(Icons.remove_circle_outline)), Text('$attempts'), IconButton(onPressed: () => setModal(() => attempts = (attempts + 1).clamp(1, 99)), icon: const Icon(Icons.add_circle_outline))]),
+        Row(children: [const Text('Попытки'), const Spacer(), IconButton(onPressed: () => setModal(() => attempts = (attempts - 1).clamp(1, 99).toInt()), icon: const Icon(Icons.remove_circle_outline)), Text('$attempts'), IconButton(onPressed: () => setModal(() => attempts = (attempts + 1).clamp(1, 99).toInt()), icon: const Icon(Icons.add_circle_outline))]),
         SwitchListTile(value: done, onChanged: (v) => setModal(() => done = v), title: const Text('Пройден')),
         SwitchListTile(value: flash, onChanged: (v) => setModal(() => flash = v), title: const Text('Flash — с первой попытки')),
         const SizedBox(height: 10), FilledButton(onPressed: () => Navigator.pop(ctx, true), child: const Text('Сохранить маршрут')),
